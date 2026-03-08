@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar glass-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                    <defs>
+                        <linearGradient id="sideLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#f43f5e"/>
+                            <stop offset="100%" style="stop-color:#f97316"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="24" cy="24" r="22" stroke="url(#sideLogoGrad)" stroke-width="2.5" fill="none"/>
+                    <path d="M16 28c0-6 4-12 8-14 4 2 8 8 8 14" stroke="url(#sideLogoGrad)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <circle cx="24" cy="20" r="3" fill="url(#sideLogoGrad)"/>
+                </svg>
+                <span class="logo-text">Admin Panel</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}" class="nav-item active" id="nav-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-users-mgmt">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>User Management</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-system">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+                <span>System</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-analytics">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 20V10M12 20V4M6 20v-6"/>
+                </svg>
+                <span>Analytics</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar admin-avatar">{{ current_user.username[0]|upper }}</div>
+                <div class="user-details">
+                    <span class="user-name">{{ current_user.username }}</span>
+                    <span class="user-role role-badge role-admin">Admin</span>
+                </div>
+            </div>
+            <a href="{{ url_for('logout') }}" class="nav-item logout-btn" id="logout-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+                </svg>
+                <span>Log Out</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12h18M3 6h18M3 18h18"/>
+                    </svg>
+                </button>
+                <div>
+                    <h1 class="page-title">Admin Dashboard</h1>
+                    <p class="page-subtitle">System overview and user management</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-icon sound-btn" id="sound-toggle" title="Toggle Sound">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- System Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card glass-card admin-stat" id="stat-total-users">
+                <div class="stat-icon stat-icon-admin-users">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Registered Users</span>
+                    <span class="stat-value" id="admin-total-users">—</span>
+                </div>
+            </div>
+
+            <div class="stat-card glass-card admin-stat" id="stat-uptime">
+                <div class="stat-icon stat-icon-uptime">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Server Uptime</span>
+                    <span class="stat-value" id="admin-uptime">—</span>
+                </div>
+            </div>
+
+            <div class="stat-card glass-card admin-stat" id="stat-response-time">
+                <div class="stat-icon stat-icon-speed">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Avg Response</span>
+                    <span class="stat-value" id="admin-response">—</span>
+                </div>
+            </div>
+
+            <div class="stat-card glass-card admin-stat" id="stat-memory">
+                <div class="stat-icon stat-icon-memory">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>
+                        <path d="M15 2v2M15 20v2M2 15h2M20 15h2M2 9h2M20 9h2M9 2v2M9 20v2"/>
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-label">Memory Usage</span>
+                    <span class="stat-value" id="admin-memory">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+            <div class="chart-card glass-card chart-wide" id="chart-revenue-card">
+                <div class="chart-header">
+                    <h3>Revenue Overview</h3>
+                    <span class="chart-badge admin-badge">Admin View</span>
+                </div>
+                <div class="chart-body">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card glass-card" id="chart-category-card">
+                <div class="chart-header">
+                    <h3>Sales by Category</h3>
+                    <span class="chart-badge">Distribution</span>
+                </div>
+                <div class="chart-body">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Management Table -->
+        <div class="table-card glass-card" id="user-management-card">
+            <div class="chart-header">
+                <h3>User Management</h3>
+                <span class="chart-badge admin-badge">{{ users|length }} Users</span>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table" id="users-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Registered</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td><span class="table-id">#{{ user.id }}</span></td>
+                            <td>
+                                <div class="table-user">
+                                    <div class="table-avatar {% if user.role == 'admin' %}admin-avatar{% endif %}">{{ user.username[0]|upper }}</div>
+                                    <span>{{ user.username }}</span>
+                                </div>
+                            </td>
+                            <td>{{ user.email }}</td>
+                            <td><span class="role-badge role-{{ user.role }}">{{ user.role|capitalize }}</span></td>
+                            <td>{{ user.created_at.strftime('%b %d, %Y') if user.created_at else 'N/A' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- System Monitor Row -->
+        <div class="charts-row">
+            <div class="chart-card glass-card" id="chart-users-card">
+                <div class="chart-header">
+                    <h3>User Growth</h3>
+                    <span class="chart-badge">Monthly</span>
+                </div>
+                <div class="chart-body">
+                    <canvas id="usersChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card glass-card" id="chart-performance-card">
+                <div class="chart-header">
+                    <h3>System Performance</h3>
+                    <span class="chart-badge admin-badge">Live</span>
+                </div>
+                <div class="chart-body">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script>
+    // Load admin-specific stats
+    fetch('/api/admin/stats')
+        .then(r => r.json())
+        .then(data => {
+            document.getElementById('admin-total-users').textContent = data.total_users;
+            document.getElementById('admin-uptime').textContent = data.system.server_uptime;
+            document.getElementById('admin-response').textContent = data.system.avg_response_time;
+            document.getElementById('admin-memory').textContent = data.system.memory_usage;
+        })
+        .catch(err => console.error('Failed to load admin stats:', err));
+</script>
+{% endblock %}

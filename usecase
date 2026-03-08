@@ -64,3 +64,15 @@ Password: Oracle123
 Port: 5432
 Host: localhost
 Username: postgres
+
+
+I've created a comprehensive implementation plan covering all the documentation you requested:
+
+Recommended Architecture — Monolithic Flask app with server-rendered Jinja2 templates
+Python Framework Selection — Flask chosen over Django/FastAPI/Spring Boot (comparison table included)
+Database Schema — users table with role-based access, auto-created by SQLAlchemy
+Folder Structure — Clean separation of concerns (templates, static, models, config)
+Authentication Flow — Sequence diagram showing signup → login → role-based dashboard routing
+HLD — Three-layer architecture (Presentation → Application → Data)
+LLD — Function-level detail for auth and dashboard modules
+Please review the plan and let me know if you'd like any changes before I start building.

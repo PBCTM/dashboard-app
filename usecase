@@ -1,0 +1,66 @@
+Use Case: Role-Based Dashboard Web Application
+
+I would like to build a web application that provides a dashboard displaying dummy data and graphical intuitive visualizations. When users interact with the dashboard (for example, opening it or triggering certain actions), the application should play a sound notification, preferably a hummingbird sound.
+
+Authentication
+
+Users must Sign Up and Log In before accessing the dashboard.
+
+User Roles
+
+The application should support two roles:
+
+User (default role)
+
+Admin
+
+When a new user signs up, they are automatically assigned the User role.
+
+When a user logs in:
+
+Users should see the User Dashboard view.
+
+Admin should see the Admin Dashboard view, which may include additional controls or management capabilities.
+
+Admin Access
+
+There will be only one predefined admin account:
+
+Username: admin
+Password: Oracle123
+Technology Stack
+
+Backend Database: PostgreSQL (already installed)
+
+Application Language: Python (preferred)
+
+The system should create the necessary database schema automatically if required.
+
+I can provide database access credentials if needed.
+
+Technology Choice Clarification
+
+I would prefer to implement the application using Python for both backend and frontend (if possible).
+
+However, please advise whether:
+
+A Python-based framework (such as FastAPI, Django, or Flask + frontend framework) would be suitable, or
+
+If Java Spring Boot would be a better choice for this type of application.
+
+Note: 
+All related documentation, walkthrough,HLD and LLD is required.
+
+include following in documentation.
+Recommended architecture
+Python framework selection
+Database schema
+Folder structure
+Authentication flow
+
+
+Postgres Details:
+Password: Oracle123
+Port: 5432
+Host: localhost
+Username: postgres

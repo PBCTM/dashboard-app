@@ -8,44 +8,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="/static/css/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     {% block head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
-    <!-- Flash Messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-        <div class="flash-container" id="flash-container">
-            {% for category, message in messages %}
-            <div class="flash-message flash-{{ category }}">
-                <span>{{ message }}</span>
-                <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
-    {% endwith %}
+    <!-- Flash Messages via JS -->
+    <div class="flash-container" id="flash-container"></div>
 
     {% block content %}{% endblock %}
 
     <!-- Hummingbird Sound -->
     <audio id="hummingbird-sound" preload="auto">
-        <source src="{{ url_for('static', filename='audio/hummingbird.mp3') }}" type="audio/mpeg">
+        <source src="/static/audio/hummingbird.mp3" type="audio/mpeg">
     </audio>
 
     {% block scripts %}{% endblock %}
-
-    <script>
-        // Auto-dismiss flash messages after 4 seconds
-        setTimeout(() => {
-            const container = document.getElementById('flash-container');
-            if (container) {
-                container.style.opacity = '0';
-                container.style.transform = 'translateY(-20px)';
-                setTimeout(() => container.remove(), 500);
-            }
-        }, 4000);
-    </script>
 </body>
 </html>

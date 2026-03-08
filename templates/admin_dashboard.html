@@ -24,7 +24,7 @@
         </div>
 
         <nav class="sidebar-nav">
-            <a href="{{ url_for('dashboard') }}" class="nav-item active" id="nav-dashboard">
+            <a href="/admin" class="nav-item active" id="nav-dashboard">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="3" width="7" height="7" rx="1"/>
                     <rect x="14" y="3" width="7" height="7" rx="1"/>
@@ -57,13 +57,13 @@
 
         <div class="sidebar-footer">
             <div class="user-info">
-                <div class="user-avatar admin-avatar">{{ current_user.username[0]|upper }}</div>
+                <div class="user-avatar admin-avatar" id="current-user-avatar">?</div>
                 <div class="user-details">
-                    <span class="user-name">{{ current_user.username }}</span>
-                    <span class="user-role role-badge role-admin">Admin</span>
+                    <span class="user-name" id="current-user-name">Loading...</span>
+                    <span class="user-role role-badge role-admin" id="current-user-role">Admin</span>
                 </div>
             </div>
-            <a href="{{ url_for('logout') }}" class="nav-item logout-btn" id="logout-btn">
+            <a href="#" onclick="logout(); return false;" class="nav-item logout-btn" id="logout-btn">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
                 </svg>
@@ -175,7 +175,7 @@
         <div class="table-card glass-card" id="user-management-card">
             <div class="chart-header">
                 <h3>User Management</h3>
-                <span class="chart-badge admin-badge">{{ users|length }} Users</span>
+                <span class="chart-badge admin-badge" id="admin-users-count">... Users</span>
             </div>
             <div class="table-wrapper">
                 <table class="data-table" id="users-table">
@@ -188,21 +188,8 @@
                             <th>Registered</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        {% for user in users %}
-                        <tr>
-                            <td><span class="table-id">#{{ user.id }}</span></td>
-                            <td>
-                                <div class="table-user">
-                                    <div class="table-avatar {% if user.role == 'admin' %}admin-avatar{% endif %}">{{ user.username[0]|upper }}</div>
-                                    <span>{{ user.username }}</span>
-                                </div>
-                            </td>
-                            <td>{{ user.email }}</td>
-                            <td><span class="role-badge role-{{ user.role }}">{{ user.role|capitalize }}</span></td>
-                            <td>{{ user.created_at.strftime('%b %d, %Y') if user.created_at else 'N/A' }}</td>
-                        </tr>
-                        {% endfor %}
+                    <tbody id="admin-users-tbody">
+                        <!-- Loaded via JS -->
                     </tbody>
                 </table>
             </div>
@@ -235,17 +222,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
-<script>
-    // Load admin-specific stats
-    fetch('/api/admin/stats')
-        .then(r => r.json())
-        .then(data => {
-            document.getElementById('admin-total-users').textContent = data.total_users;
-            document.getElementById('admin-uptime').textContent = data.system.server_uptime;
-            document.getElementById('admin-response').textContent = data.system.avg_response_time;
-            document.getElementById('admin-memory').textContent = data.system.memory_usage;
-        })
-        .catch(err => console.error('Failed to load admin stats:', err));
-</script>
+<script src="/static/js/dashboard.js"></script>
 {% endblock %}

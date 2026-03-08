@@ -33,7 +33,7 @@
                 <p class="auth-subtitle">Sign in to your dashboard</p>
             </div>
 
-            <form method="POST" action="{{ url_for('login') }}" class="auth-form" id="login-form">
+            <form class="auth-form" id="login-form">
                 <div class="form-group">
                     <label for="username">Username</label>
                     <div class="input-wrapper">
@@ -65,9 +65,13 @@
             </form>
 
             <div class="auth-footer">
-                <p>Don't have an account? <a href="{{ url_for('signup') }}">Sign Up</a></p>
+                <p>Don't have an account? <a href="/signup">Sign Up</a></p>
             </div>
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
 {% endblock %}

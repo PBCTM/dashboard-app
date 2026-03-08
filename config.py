@@ -1,9 +1,12 @@
-import os
+from pydantic_settings import BaseSettings
 
-class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'hummingbird-dashboard-secret-key-2026')
-    SQLALCHEMY_DATABASE_URI = os.environ.get(
-        'DATABASE_URL',
-        'postgresql://postgres:Oracle123@localhost:5432/dashboard_db'
-    )
-    SQLALCHEMY_TRACK_MODIFICATIONS = False
+class Settings(BaseSettings):
+    secret_key: str = "hummingbird-fastapi-dashboard-secret-key-2026"
+    algorithm: str = "HS256"
+    access_token_expire_minutes: int = 60
+    database_url: str = "postgresql://postgres:Oracle123@localhost:5432/dashboard_db"
+
+    class Config:
+        env_file = ".env"
+
+settings = Settings()
